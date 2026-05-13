@@ -3,6 +3,7 @@ import json
 import logging
 import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
@@ -14,7 +15,8 @@ from app.queue_consumer import QueueConsumer
 from app.llm.processor import KnowledgeProcessor
 
 # Load environment variables
-load_dotenv("../../.env")
+env_path = Path(__file__).parent.parent.parent.parent / ".env"
+load_dotenv(env_path)
 
 # Configure logging
 logging.basicConfig(
